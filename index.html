@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purple Velvet Cheesecake</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-neon: #bc13fe;
+            --secondary-neon: #7000ff;
+            --bg-dark: #0a0a12;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text-white: #ffffff;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: white; }
+        ul { list-style: none; }
+
+        /* --- Typography Settings --- */
+        h1, h2, h3, h4, h5, h6, .logo, .section-title {
+            font-family: 'Cherry Bomb One', cursive;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(10, 10, 18, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, #fff, var(--primary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .nav-links a:hover { color: var(--primary-neon); transition: 0.3s; }
+
+        /* --- Hero Section (Updated for Larger Image) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* ดันเนื้อหาออกจากกัน */
+            padding: 0 50px;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, #2a0a3d 0%, transparent 60%),
+                        radial-gradient(circle at 20% 80%, #1a0525 0%, transparent 60%);
+            gap: 20px;
+        }
+
+        .hero-content {
+            flex: 1; /* สัดส่วน 1 */
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-neon);
+            text-shadow: 0 0 20px var(--primary-neon);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* --- Hero Image Styles (Optimized for Large Screens) --- */
+        .hero-image-container {
+            flex: 1.5; /* สัดส่วน 1.5 (ทำให้ฝั่งรูปกว้างกว่าเท่าตัว) */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 700px; /* เพิ่มขนาดจาก 500px เป็น 700px */
+            height: auto;
+            border-radius: 20px;
+            /* เอฟเฟกต์เงาลอยตัว */
+            box-shadow: 0 20px 60px rgba(188, 19, 254, 0.4), 
+                        0 0 40px rgba(112, 0, 255, 0.2);
+            border: 3px solid rgba(188, 19, 254, 0.3);
+            position: relative;
+            z-index: 2;
+            animation: float 4s ease-in-out infinite;
+            object-fit: cover;
+        }
+
+        /* ไอคอนลอยเหนือรูป */
+        .floating-icon {
+            position: absolute;
+            background: white;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-size: 24px;
+            z-index: 3;
+        }
+        .icon-1 { top: -10px; right: -10px; animation: bounce 3s infinite; }
+        .icon-2 { bottom: 40px; left: -20px; animation: bounce 4s infinite 1s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .btn-glow {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--secondary-neon), var(--primary-neon));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.5);
+            transition: 0.3s;
+            font-weight: 600;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .btn-glow:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.8);
+        }
+
+        /* --- Products Section --- */
+        .section-container {
+            padding: 80px 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 50px;
+            color: var(--primary-neon);
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(188, 19, 254, 0.4);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-neon);
+            box-shadow: 0 10px 30px rgba(188, 19, 254, 0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 { 
+            font-size: 1.6rem; 
+            margin-bottom: 10px; 
+            color: #fff;
+        }
+        
+        .card p { 
+            color: #aaa; 
+            font-size: 0.9rem; 
+            margin-bottom: 15px; 
+            min-height: 40px; 
+        }
+        
+        .price { 
+            font-size: 1.2rem; 
+            color: var(--primary-neon); 
+            font-weight: 600; 
+            display: block; 
+            margin-bottom: 15px; 
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .btn-outline {
+            padding: 10px 20px;
+            border: 1px solid var(--primary-neon);
+            background: transparent;
+            color: var(--primary-neon);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-right: 5px;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .btn-outline:hover { background: var(--primary-neon); color: white; }
+        .btn-fill { background: var(--primary-neon); border: none; color: white; }
+
+        /* --- Promotion Section --- */
+        .promo-banner {
+            background: linear-gradient(90deg, rgba(112, 0, 255, 0.2), rgba(188, 19, 254, 0.1));
+            border: 1px solid var(--primary-neon);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 50px 50px;
+            position: relative;
+        }
+
+        .promo-banner::before {
+            content: 'HOT';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff0055;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-family: 'Kanit', sans-serif;
+            box-shadow: 0 0 15px #ff0055;
+        }
+
+        .promo-banner h2 { font-size: 2.8rem; margin-bottom: 10px; }
+        .promo-banner p { font-size: 1.2rem; font-family: 'Kanit', sans-serif; }
+
+        /* --- Location Section --- */
+        .location-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 0 50px 100px 50px;
+        }
+
+        .map-container {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            position: relative;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .location-info {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-box {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-neon);
+            margin-bottom: 20px;
+        }
+
+        .info-box h4 { 
+            color: var(--primary-neon); 
+            margin-bottom: 5px; 
+            font-size: 1.4rem;
+        }
+        
+        .info-box p {
+            font-family: 'Kanit', sans-serif;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #050508;
+            padding: 20px;
+            text-align: center;
+            color: #555;
+            font-size: 0.9rem;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse; /* บนมือถือ รูปอยู่บน ข้อความอยู่ล่าง */
+                padding: 100px 20px;
+                text-align: center;
+                gap: 20px;
+            }
+            .hero-content h1 { font-size: 2.8rem; }
+            /* บนมือถือให้รูปกว้างเต็มที่แต่ไม่ใหญ่เกิน */
+            .hero-image { 
+                max-width: 400px; 
+            }
+            .hero-image-container {
+                flex: none;
+                width: 100%;
+            }
+            .nav-links { display: none; } 
+            .section-container, .promo-banner, .location-section { padding: 40px 20px; margin: 20px; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Purple Cake</div>
+        <ul class="nav-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#menu">เมนู</a></li>
+            <li><a href="#promo">โปรโมชั่น</a></li>
+            <li><a href="#contact">ติดต่อ</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Experience <span>Neon Sweetness</span></h1>
+            <p>เสน่ห์แห่งรสชาติชีสเค้กสุดพิเศษ ที่จะพาคุณลุ่มหลงไปกับความหวานละมุน และดีไซน์สุดฉูดฉาดของเรา</p>
+            <button class="btn-glow" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">สั่งซื้อเลย</button>
+        </div>
+        
+        <!-- Hero Image -->
+        <div class="hero-image-container">
+            <div class="floating-icon icon-1">🍰</div>
+            <div class="floating-icon icon-2">💜</div>
+            <!-- ใช้รูปความละเอียดสูงสำหรับหน้าจอใหญ่ -->
+            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=1000&auto=format&fit=crop" alt="Neon Purple Cheesecake" class="hero-image">
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <div id="menu" class="section-container">
+        <h2 class="section-title">Our Menu</h2>
+        <div class="product-grid">
+            
+            <!-- Product 1 -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=1000&auto=format&fit=crop');"></div>
+                <h3>Blueberry Blast</h3>
+                <p>ชีสเค้กบลูเบอร์รี่เข้มข้น หน้าครีมนุ่มละมุน สีม่วงสดใส</p>
+                <span class="price">฿299</span>
+                <button class="btn-outline">รายละเอียด</button>
+                <button class="btn-outline btn-fill">เลือกซื้อ</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=1000&auto=format&fit=crop');"></div>
+                <h3>Strawberry Kiss</h3>
+                <p>สตอเบอร์รี่สดใหม่วางอยู่บนเบสชีสเค้กนุ่มๆ รสเปรี้ยวหวานกำลังดี</p>
+                <span class="price">฿279</span>
+                <button class="btn-outline">รายละเอียด</button>
+                <button class="btn-outline btn-fill">เลือกซื้อ</button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1582716401301-b2407dc7563d?q=80&w=1000&auto=format&fit=crop');"></div>
+                <h3>Matcha Zen</h3>
+                <p>มัจฉะเขียวญี่ปุ่นแท้ ผสมผสานกับครีมชีสมันๆ ตกแต่งด้วยชาเขียว</p>
+                <span class="price">฿319</span>
+                <button class="btn-outline">รายละเอียด</button>
+                <button class="btn-outline btn-fill">เลือกซื้อ</button>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=1000&auto=format&fit=crop');"></div>
+                <h3>Dark Choco Lava</h3>
+                <p>ช็อกโกแลตเข้มข้นไหลล้น สำหรับคนรักความหวานละมุนชนิดพิเศษ</p>
+                <span class="price">฿339</span>
+                <button class="btn-outline">รายละเอียด</button>
+                <button class="btn-outline btn-fill">เลือกซื้อ</button>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1524351199678-941a58a3df50?q=80&w=1000&auto=format&fit=crop');"></div>
+                <h3>Classic NY Style</h3>
+                <p>ต้นตำรับชีสเค้กนิวยอร์กสไตล์ เนื้อแน่น เนียนนุ่ม ไม่หวานจัด</p>
+                <span class="price">฿259</span>
+                <button class="btn-outline">รายละเอียด</button>
+                <button class="btn-outline btn-fill">เลือกซื้อ</button>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1519915028121-7d3463d20b13?q=80&w=1000&auto=format&fit=crop');"></div>
+                <h3>Mango Tropical</h3>
+                <p>มะม่วงส้มฉุยหอมหวาน ท็อปปิ้งด้วยซอสมะม่วงเข้มข้น รสชาติสดชื่น</p>
+                <span class="price">฿299</span>
+                <button class="btn-outline">รายละเอียด</button>
+                <button class="btn-outline btn-fill">เลือกซื้อ</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Promotion Section -->
+    <div id="promo" class="promo-banner">
+        <h2>โปรเดือนเกิด!</h2>
+        <p>ลด 20% สำหรับทุกเมนูชีสเค้ก เมื่อซื้อครบ 2 กล่องขึ้นไป</p>
+        <p style="color: #fff; margin-top: 10px; font-weight: bold;">ตั้งแต่วันนี้จนถึงสิ้นเดือน</p>
+    </div>
+
+    <!-- Location Section -->
+    <div id="contact" class="section-container">
+        <h2 class="section-title">Find Us</h2>
+        <div class="location-section">
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div style="font-size: 40px;">📍</div>
+                    <p>กำลังโหลดแผนที่...</p>
+                    <p style="font-size: 12px; margin-top: 10px;">*ใส่ Google Maps Iframe ที่นี่</p>
+                </div>
+            </div>
+            <div class="location-info">
+                <div class="info-box">
+                    <h4>ที่อยู่ร้าน</h4>
+                    <p>123 ถนนสุขุมวิท แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ 10110</p>
+                </div>
+                <div class="info-box">
+                    <h4>เวลาทำการ</h4>
+                    <p>เปิดทุกวัน 10:00 - 22:00 น.</p>
+                </div>
+                <div class="info-box">
+                    <h4>ติดต่อเรา</h4>
+                    <p>โทร: 02-xxx-xxxx</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2024 Purple Cheesecake Shop. All Rights Reserved. | Designed by AI
+    </footer>
+
+</body>
+</html>
